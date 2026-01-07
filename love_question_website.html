@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>เธอรักเค้ามั้ย 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255,182,193,0.8), rgba(255,209,220,0.8)), url('https://i.imgur.com/8QfQZQp.png');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    /* พื้นหลังหัวใจ */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 10s linear infinite;
+      opacity: 0.6;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+      }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 50px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+
+    .photo-gallery {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .photo {
+      width: 110px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 8px 18px rgba(255,105,180,0.4);
+      transition: transform 0.4s ease;
+    }
+
+    .photo:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    /* รองรับมือถือ */
+    @media (max-width: 600px) {
+      .card {
+        padding: 24px 20px;
+        width: 90vw;
+      }
+      .photo-gallery {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .photo {
+        width: 45vw;
+        height: 140px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      button {
+        padding: 12px 26px;
+        font-size: 1rem;
+      }
+      .message {
+        font-size: 2rem;
+      }
+    }
+      .photo-gallery {
+        gap: 10px;
+      }
+      .photo {
+        width: 90px;
+        height: 120px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      button {
+        padding: 12px 26px;
+        font-size: 1rem;
+      }
+      .message {
+        font-size: 2rem;
+      }
+    }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #ff4d88;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease, font-size 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff69b4;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ddd;
+      color: #555;
+    }
+
+    .message {
+      display: none;
+      font-size: 3rem;
+      color: #ff2f92;
+      font-weight: bold;
+      margin-top: 20px;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- สร้างหัวใจลอย -->
+  <script>
+    for (let i = 0; i < 80; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+      heart.style.transform = 'scale(' + (0.5 + Math.random()) + ') rotate(45deg)';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  
+
+  <div class="card">
+    <div class="photo-gallery">
+      <!-- ใช้ลิงก์รูปจาก Google Drive (ต้องตั้งค่าเป็น Anyone with the link) -->
+      <img src="https://drive.google.com/uc?export=view&id=1gn0w3lVAmFaqIHzukDDRXItXCuUVbU9C" class="photo" />
+      
+    </div>
+    <h1 id="question">เธอรักเค้ามั้ย 💕</h1>
+
+    <div class="buttons" id="btnGroup">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="message" id="loveMsg">พี่นทีรักน้องมายด์ที่สุดเลย 💖</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const msg = document.getElementById('loveMsg');
+    const btnGroup = document.getElementById('btnGroup');
+
+    let noScale = 1;
+    let yesScale = 1;
+
+    noBtn.addEventListener('click', () => {
+      noScale -= 0.15;
+      yesScale += 0.15;
+
+      if (noScale <= 0) {
+        noBtn.style.display = 'none';
+      } else {
+        noBtn.style.transform = `scale(${noScale})`;
+      }
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      btnGroup.style.display = 'none';
+      msg.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
